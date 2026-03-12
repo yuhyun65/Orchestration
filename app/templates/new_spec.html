@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% block content %}
+<h1 class="h3 mb-3">7계층 Orchestration 설계 입력</h1>
+<form method="post" class="row g-3">
+  <div class="col-md-4">
+    <label class="form-label">프로젝트명</label>
+    <input class="form-control" name="project_name" value="{{ form.get('project_name','') }}" required>
+  </div>
+  <div class="col-md-4">
+    <label class="form-label">Repo</label>
+    <input class="form-control" name="repo" value="{{ form.get('repo','') }}" required>
+  </div>
+  <div class="col-md-4">
+    <label class="form-label">Branch</label>
+    <input class="form-control" name="branch" value="{{ form.get('branch','main') }}" required>
+  </div>
+
+  <div class="col-12"><h2 class="h5 mt-2">① Intake</h2></div>
+  <div class="col-12"><label class="form-label">목표</label><textarea class="form-control" rows="2" name="intake_goal" required>{{ form.get('intake_goal','') }}</textarea></div>
+  <div class="col-12"><label class="form-label">제약</label><textarea class="form-control" rows="2" name="intake_constraints" required>{{ form.get('intake_constraints','') }}</textarea></div>
+  <div class="col-12"><label class="form-label">성공 조건</label><textarea class="form-control" rows="2" name="intake_success" required>{{ form.get('intake_success','') }}</textarea></div>
+
+  <div class="col-12"><h2 class="h5 mt-2">② Router / Planner</h2></div>
+  <div class="col-md-6"><label class="form-label">작업 분류</label><textarea class="form-control" rows="3" name="planner_categories" required>{{ form.get('planner_categories','버그 수정\n리팩터링\n성능 개선') }}</textarea></div>
+  <div class="col-md-6"><label class="form-label">작업 분해</label><textarea class="form-control" rows="3" name="planner_breakdown" required>{{ form.get('planner_breakdown','T1 병목 추적\nT2 리팩터링\nT3 검증') }}</textarea></div>
+
+  <div class="col-12"><h2 class="h5 mt-2">③ Tool / Resource</h2></div>
+  <div class="col-md-4"><label class="form-label">Read Tools</label><textarea class="form-control" rows="3" name="tools_read" required>{{ form.get('tools_read','repo search\nfile read\ngit history') }}</textarea></div>
+  <div class="col-md-4"><label class="form-label">Write Tools</label><textarea class="form-control" rows="3" name="tools_write" required>{{ form.get('tools_write','patch apply\nfile edit\nPR draft') }}</textarea></div>
+  <div class="col-md-4"><label class="form-label">Execute Tools</label><textarea class="form-control" rows="3" name="tools_execute" required>{{ form.get('tools_execute','unit test\nlint\nbenchmark') }}</textarea></div>
+
+  <div class="col-12"><h2 class="h5 mt-2">④ Runtime</h2></div>
+  <div class="col-md-6"><label class="form-label">실행 환경</label><textarea class="form-control" rows="3" name="runtime_environment" required>{{ form.get('runtime_environment','ephemeral container (Docker Compose)') }}</textarea></div>
+  <div class="col-md-6"><label class="form-label">제한 정책</label><textarea class="form-control" rows="3" name="runtime_limits" required>{{ form.get('runtime_limits','timeout 10m\nCPU 2\nRAM 2GB\nsecret masking enabled') }}</textarea></div>
+
+  <div class="col-12"><h2 class="h5 mt-2">⑤ Memory / State</h2></div>
+  <div class="col-12"><label class="form-label">메모리 정책</label><textarea class="form-control" rows="3" name="memory_policy" required>{{ form.get('memory_policy','Working/Task/Project memory를 분리 저장, 핵심 결정/근거 중심 compaction') }}</textarea></div>
+
+  <div class="col-12"><h2 class="h5 mt-2">⑥ Governance / Safety</h2></div>
+  <div class="col-12"><label class="form-label">거버넌스 정책</label><textarea class="form-control" rows="3" name="governance_policy" required>{{ form.get('governance_policy','read 자동 허용, write 경로 제한, execute allowlist, high risk 승인 필수') }}</textarea></div>
+
+  <div class="col-12"><h2 class="h5 mt-2">⑦ Evaluation / Observability</h2></div>
+  <div class="col-md-6"><label class="form-label">KPI</label><textarea class="form-control" rows="3" name="evaluation_kpis" required>{{ form.get('evaluation_kpis','task success rate\nfirst-pass success rate\nrollback rate') }}</textarea></div>
+  <div class="col-md-6"><label class="form-label">운영 루프</label><textarea class="form-control" rows="3" name="evaluation_cycle" required>{{ form.get('evaluation_cycle','주간 회고 + 월간 정책 튜닝') }}</textarea></div>
+
+  <div class="col-12 d-grid d-md-flex justify-content-md-end">
+    <button class="btn btn-primary px-4" type="submit">agent.md 문서 생성</button>
+  </div>
+</form>
+{% endblock %}

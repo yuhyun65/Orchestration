@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <div>
+    <h1 class="h3 mb-0">{{ spec.project_name }}</h1>
+    <small class="text-muted">{{ spec.repo }} / {{ spec.branch }}</small>
+  </div>
+  <a class="btn btn-outline-secondary" href="{{ url_for('index') }}">목록</a>
+</div>
+
+<div class="accordion" id="docsAccordion">
+  {% for doc in docs %}
+  <div class="accordion-item">
+    <h2 class="accordion-header" id="heading-{{ loop.index }}">
+      <button class="accordion-button {% if not loop.first %}collapsed{% endif %}" type="button" data-bs-toggle="collapse" data-bs-target="#collapse-{{ loop.index }}" aria-expanded="{{ 'true' if loop.first else 'false' }}">
+        {{ doc.filename }}
+      </button>
+    </h2>
+    <div id="collapse-{{ loop.index }}" class="accordion-collapse collapse {% if loop.first %}show{% endif %}" data-bs-parent="#docsAccordion">
+      <div class="accordion-body">
+        <pre class="doc-view">{{ doc.content }}</pre>
+      </div>
+    </div>
+  </div>
+  {% endfor %}
+</div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+{% endblock %}
